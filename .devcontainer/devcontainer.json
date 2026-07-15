@@ -1,0 +1,37 @@
+{
+  "name": "agentic-sdlc-workshop",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+
+  "hostRequirements": {
+    "cpus": 2
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "GitHub.vscode-pull-request-github",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "github.copilot.enable": { "*": true },
+        "chat.agent.enabled": true,
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "workbench.startupEditor": "readme"
+      }
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "waitFor": "postCreateCommand",
+
+  // Tip: set the Codespaces idle timeout at org/account level in GitHub
+  // Settings so nothing keeps burning core-hours after the workshop ends.
+
+  "forwardPorts": [5173, 3000],
+  "portsAttributes": {
+    "5173": { "label": "App preview", "onAutoForward": "openPreview" }
+  }
+}
